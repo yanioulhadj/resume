@@ -3,14 +3,12 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { LANGUAGES } from '@/i18n/language'
+import { useLanguage } from '@/i18n/LanguageProvider'
 
-const sections = [
-  { id: 'about', label: 'À propos' },
-  { id: 'experience', label: 'Expériences' },
-  { id: 'education', label: 'Etudes' },
-  { id: 'skills', label: 'Compétences' },
-  { id: 'interests', label: "Centres d'intérêt" },
-]
+const sections = ['about', 'experience', 'education', 'skills', 'interests'] as const
+
+const languageNames = { fr: 'Français', en: 'English' }
 
 const closeMobileMenu = () => {
   const navbar = document.getElementById('navbarSupportedContent')
@@ -30,6 +28,7 @@ const closeMobileMenu = () => {
 export default function Navigation() {
   const pathname = usePathname()
   const isHome = pathname === '/'
+  const { language, setLanguage, t } = useLanguage()
   const [activeSection, setActiveSection] = useState('about')
 
   useEffect(() => {
@@ -38,7 +37,7 @@ export default function Navigation() {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 100
 
-      for (const { id } of sections) {
+      for (const id of sections) {
         const element = document.getElementById(id)
         if (element) {
           const offsetTop = element.offsetTop
@@ -97,20 +96,20 @@ export default function Navigation() {
         data-target="#navbarSupportedContent"
         aria-controls="navbarSupportedContent"
         aria-expanded="false"
-        aria-label="Toggle navigation"
+        aria-label={t.nav.toggle}
       >
         <span className="navbar-toggler-icon"></span>
       </button>
       <div className="collapse navbar-collapse" id="navbarSupportedContent">
         <ul className="navbar-nav">
-          {sections.map(({ id, label }) => (
+          {sections.map((id) => (
             <li className="nav-item" key={id}>
               <Link
                 className={`nav-link ${isHome && activeSection === id ? 'active' : ''}`}
                 href={`/#${id}`}
                 onClick={(e) => handleSectionClick(e, id)}
               >
-                {label}
+                {t.nav[id]}
               </Link>
             </li>
           ))}
@@ -120,10 +119,29 @@ export default function Navigation() {
               href="/projects"
               onClick={closeMobileMenu}
             >
-              Projets
+              {t.nav.projects}
             </Link>
           </li>
         </ul>
+        <div
+          className="btn-group btn-group-sm language-switch"
+          role="group"
+          aria-label={t.languageSwitch.label}
+        >
+          {LANGUAGES.map((lang) => (
+            <button
+              key={lang}
+              type="button"
+              className={`btn ${language === lang ? 'btn-light' : 'btn-outline-light'}`}
+              aria-pressed={language === lang}
+              lang={lang}
+              title={languageNames[lang]}
+              onClick={() => setLanguage(lang)}
+            >
+              {lang.toUpperCase()}
+            </button>
+          ))}
+        </div>
       </div>
     </nav>
   )
