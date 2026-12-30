@@ -10134,3 +10134,26 @@ section.resume-section .resume-section-content {
     padding-bottom: 5rem;
   }
 }
+
+/* Changement de langue */
+#sideNav .language-switch {
+  margin: 0.5rem 0;
+}
+/* Pas de contour au clic ; il reste visible à la navigation clavier (:focus-visible) */
+#sideNav .language-switch .btn:focus:not(:focus-visible) {
+  box-shadow: none;
+}
+@media (min-width: 992px) {
+  #sideNav .navbar-collapse {
+    flex-direction: column;
+    align-items: center;
+  }
+  #sideNav .language-switch {
+    margin-top: 1rem;
+  }
+}
+
+/* Page masquée tant qu'elle n'est pas affichée dans la langue sauvegardée (voir i18n/language.ts) */
+html[data-language-pending] body {
+  visibility: hidden;
+}

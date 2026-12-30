@@ -1,7 +1,12 @@
+'use client'
+
 import Link from 'next/link'
 import { GITHUB_URL } from '@/data/projects'
+import { useLanguage } from '@/i18n/LanguageProvider'
 
 export default function About() {
+  const { t } = useLanguage()
+
   return (
     <section className="resume-section" id="about">
       <div className="resume-section-content">
@@ -9,7 +14,7 @@ export default function About() {
           Yani
           <span className="text-primary">OULHADJ</span>
         </h1>
-        <h3 className="mb-0">Développeur WEB et Mobile</h3>
+        <h3 className="mb-0">{t.about.role}</h3>
         <div className="subheading mb-5">
           06 58 93 13 04 ·
           <a href="mailto:yani.o@hotmail.fr">yani.o@hotmail.fr</a>
@@ -34,11 +39,9 @@ export default function About() {
         </div>
         <Link className="btn btn-primary btn-lg mt-5" href="/projects">
           <i className="fas fa-code mr-2"></i>
-          Voir mes projets
+          {t.about.projectsLink}
         </Link>
       </div>
     </section>
   );
 }
-
-
